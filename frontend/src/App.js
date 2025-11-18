@@ -115,6 +115,14 @@ function App() {
             }
           />
           <Route
+            path="/extension"
+            element={
+              <PrivateRoute>
+                <ExtensionPage user={user} setUser={setUser} />
+              </PrivateRoute>
+            }
+          />
+          <Route
             path="/admin"
             element={
               <PrivateRoute>
