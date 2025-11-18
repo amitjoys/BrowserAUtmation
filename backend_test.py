@@ -255,7 +255,7 @@ class SmartWebHelperTester:
             }
             
             response = self.session.post(
-                f"{self.base_url}/api/analytics",
+                f"{self.base_url}/api/analytics/",
                 json=test_event
             )
             
