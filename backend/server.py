@@ -55,6 +55,7 @@ api_router.include_router(recording_router, prefix="/recordings", tags=["Recordi
 api_router.include_router(orchestrator_router, prefix="/orchestrator", tags=["AI Orchestrator"])
 api_router.include_router(admin_router, prefix="/admin", tags=["Admin"])
 api_router.include_router(token_router, prefix="/tokens", tags=["API Tokens"])
+api_router.include_router(analytics_router, prefix="/analytics", tags=["Analytics"])
 
 # Include the router in the main app
 app.include_router(api_router)
