@@ -1,17 +1,17 @@
 # Browser Extension Installation Guide
 
 ## Quick Links
-- **Download Extension**: https://smart-web-helper.preview.emergentagent.com/downloads/browser-extension.zip
-- **Installation Page**: https://smart-web-helper.preview.emergentagent.com/extension
+- **Download Extension**: https://syncai-browser.preview.emergentagent.com/downloads/browser-extension.zip
+- **Installation Page**: https://syncai-browser.preview.emergentagent.com/extension
 
 ## Installation Steps
 
 ### For Chrome, Edge, Brave, Opera
 
 1. **Download the Extension**
-   - Visit: https://smart-web-helper.preview.emergentagent.com/extension
+   - Visit: https://syncai-browser.preview.emergentagent.com/extension
    - Click "Download Extension" button
-   - Or direct download: https://smart-web-helper.preview.emergentagent.com/downloads/browser-extension.zip
+   - Or direct download: https://syncai-browser.preview.emergentagent.com/downloads/browser-extension.zip
 
 2. **Extract the ZIP file**
    - Unzip `browser-extension.zip` to a folder on your computer
@@ -44,7 +44,7 @@
 ### For Firefox
 
 1. **Download the Extension**
-   - Visit: https://smart-web-helper.preview.emergentagent.com/extension
+   - Visit: https://syncai-browser.preview.emergentagent.com/extension
    - Click "Download Extension" button
 
 2. **Extract the ZIP file**
@@ -99,7 +99,7 @@
 - Restart your browser
 
 ### Can't Sign In
-- Verify your credentials at: https://smart-web-helper.preview.emergentagent.com
+- Verify your credentials at: https://syncai-browser.preview.emergentagent.com
 - Clear browser cache and cookies
 - Make sure you have an active internet connection
 
@@ -116,8 +116,8 @@
 
 ## Support
 
-- Web Dashboard: https://smart-web-helper.preview.emergentagent.com/dashboard
-- Extension Page: https://smart-web-helper.preview.emergentagent.com/extension
+- Web Dashboard: https://syncai-browser.preview.emergentagent.com/dashboard
+- Extension Page: https://syncai-browser.preview.emergentagent.com/extension
 - Admin Login: admin@smartwebhelper.com / admin123
 
 ## Features

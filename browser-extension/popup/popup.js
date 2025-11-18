@@ -1,4 +1,4 @@
-const API_BASE_URL = 'https://smart-web-helper.preview.emergentagent.com/api';
+const API_BASE_URL = 'https://syncai-browser.preview.emergentagent.com/api';
 
 let isRecording = false;
 let recordedActions = [];

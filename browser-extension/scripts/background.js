@@ -54,7 +54,7 @@ chrome.contextMenus.create({
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === 'open-dashboard') {
     chrome.tabs.create({ 
-      url: 'https://smart-web-helper.preview.emergentagent.com/dashboard' 
+      url: 'https://syncai-browser.preview.emergentagent.com/dashboard' 
     });
   } else if (info.menuItemId === 'record-action') {
     chrome.tabs.sendMessage(tab.id, { action: 'START_RECORDING' });

@@ -23,8 +23,8 @@ A comprehensive, AI-powered browser automation platform with intelligent orchest
 - Exa.ai: ✅ Configured
 
 ### Access Points
-- Web App: `https://smart-web-helper.preview.emergentagent.com`
-- API Docs: `https://smart-web-helper.preview.emergentagent.com/api/docs`
+- Web App: `https://syncai-browser.preview.emergentagent.com`
+- API Docs: `https://syncai-browser.preview.emergentagent.com/api/docs`
 - Browser Extension: `/app/browser-extension`
 
 ## 🏗️ Architecture

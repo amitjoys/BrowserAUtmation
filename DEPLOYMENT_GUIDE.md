@@ -39,12 +39,12 @@ A **production-ready browser automation platform** with:
 ## 🚀 Access Information
 
 ### Web Application
-- URL: `https://smart-web-helper.preview.emergentagent.com`
+- URL: `https://syncai-browser.preview.emergentagent.com`
 - Admin Email: `admin@smartwebhelper.com`
 - Admin Password: `admin123`
 
 ### API Endpoints
-- Base URL: `https://smart-web-helper.preview.emergentagent.com/api`
+- Base URL: `https://syncai-browser.preview.emergentagent.com/api`
 - Health Check: `/api/health`
 - API Docs: `/api/docs` (FastAPI auto-generated)
 
@@ -58,15 +58,15 @@ A **production-ready browser automation platform** with:
 
 ```bash
 # Health check
-curl https://smart-web-helper.preview.emergentagent.com/api/health
+curl https://syncai-browser.preview.emergentagent.com/api/health
 
 # Login as admin
-curl -X POST https://smart-web-helper.preview.emergentagent.com/api/auth/login \
+curl -X POST https://syncai-browser.preview.emergentagent.com/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"admin@smartwebhelper.com","password":"admin123"}'
 
 # Register new user
-curl -X POST https://smart-web-helper.preview.emergentagent.com/api/auth/register \
+curl -X POST https://syncai-browser.preview.emergentagent.com/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "email":"test@example.com",
@@ -77,7 +77,7 @@ curl -X POST https://smart-web-helper.preview.emergentagent.com/api/auth/registe
 
 ### 2. Test Frontend
 
-1. Open: `https://smart-web-helper.preview.emergentagent.com`
+1. Open: `https://syncai-browser.preview.emergentagent.com`
 2. Register a new account or login with admin credentials
 3. Navigate through:
    - Dashboard (view stats)
@@ -112,7 +112,7 @@ curl -X POST https://smart-web-helper.preview.emergentagent.com/api/auth/registe
 ```python
 import requests
 
-API_BASE = "https://smart-web-helper.preview.emergentagent.com/api"
+API_BASE = "https://syncai-browser.preview.emergentagent.com/api"
 
 # Login
 response = requests.post(f"{API_BASE}/auth/login", json={

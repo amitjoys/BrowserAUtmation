@@ -69,7 +69,7 @@ AI-powered browser automation extension for Chrome, Firefox, and other Chromium-
 
 ## API Configuration
 
-The extension connects to: `https://smart-web-helper.preview.emergentagent.com`
+The extension connects to: `https://syncai-browser.preview.emergentagent.com`
 
 To change the API endpoint, edit `popup/popup.js` and update the `API_BASE_URL` constant.
 
@@ -119,7 +119,7 @@ The extension requires the following permissions:
 For issues or questions:
 - Open an issue on GitHub
 - Contact: support@smartwebhelper.com
-- Visit: https://smart-web-helper.preview.emergentagent.com
+- Visit: https://syncai-browser.preview.emergentagent.com
 
 ## License
 
