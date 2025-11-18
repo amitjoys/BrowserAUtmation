@@ -94,30 +94,30 @@ class SmartWebHelperTester:
                     headers={"Content-Type": "application/json"}
                 )
                 
-                if response.status_code == 200:
-                data = response.json()
-                self.auth_token = data.get("access_token")
-                self.user_data = data.get("user")
-                
-                # Set authorization header for future requests
-                self.session.headers.update({
-                    "Authorization": f"Bearer {self.auth_token}"
-                })
-                
-                self.log_test("Admin Login", True, 
-                            f"User: {self.user_data.get('email')} | Admin: {self.user_data.get('is_admin')}")
-                
-                # Test /me endpoint
+                    data = response.json()
+                    self.auth_token = data.get("access_token")
+                    self.user_data = data.get("user")
+                    
+                    # Set authorization header for future requests
+                    self.session.headers.update({
+                        "Authorization": f"Bearer {self.auth_token}"
+                    })
+                    
+                    self.log_test("User Login", True, 
+                                f"User: {self.user_data.get('email')} | ID: {self.user_data.get('user_id')}")
+                else:
+                    self.log_test("User Login", False, 
+                                f"Status: {response.status_code} | Response: {response.text}")
+                    return
+            
+            # Test /me endpoint if we have a token
+            if self.auth_token:
                 me_response = self.session.get(f"{self.base_url}/api/auth/me")
                 if me_response.status_code == 200:
                     me_data = me_response.json()
                     self.log_test("Get Current User", True, f"User ID: {me_data.get('user_id')}")
                 else:
                     self.log_test("Get Current User", False, f"Status: {me_response.status_code}")
-                    
-            else:
-                self.log_test("Admin Login", False, 
-                            f"Status: {response.status_code} | Response: {response.text}")
                 
         except Exception as e:
             self.log_test("Authentication", False, f"Exception: {str(e)}")
