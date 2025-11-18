@@ -13,6 +13,7 @@ import RecordingsPage from "./pages/RecordingsPage";
 import OrchestratorPage from "./pages/OrchestratorPage";
 import AdminPanel from "./pages/AdminPanel";
 import APITokensPage from "./pages/APITokensPage";
+import ExtensionPage from "./pages/ExtensionPage";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
