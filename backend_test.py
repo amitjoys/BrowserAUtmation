@@ -209,7 +209,7 @@ class SmartWebHelperTester:
                 }
                 
                 create_response = self.session.post(
-                    f"{self.base_url}/api/recordings",
+                    f"{self.base_url}/api/recordings/",
                     json=test_recording
                 )
                 
