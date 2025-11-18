@@ -21,6 +21,7 @@ export default function Navbar({ user, setUser }) {
     { label: 'Automations', path: '/automations', testId: 'nav-automations' },
     { label: 'Recordings', path: '/recordings', testId: 'nav-recordings' },
     { label: 'AI Orchestrator', path: '/orchestrator', testId: 'nav-orchestrator' },
+    { label: 'Extension', path: '/extension', testId: 'nav-extension' },
     { label: 'API Tokens', path: '/tokens', testId: 'nav-tokens' },
   ];
 
