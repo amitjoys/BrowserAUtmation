@@ -14,6 +14,7 @@ class SmartWebHelperTester:
     def __init__(self, base_url: str):
         self.base_url = base_url.rstrip('/')
         self.session = requests.Session()
+        self.session.max_redirects = 5  # Allow redirects
         self.auth_token = None
         self.user_data = None
         self.test_results = []
