@@ -105,14 +105,20 @@ function setupEventListeners() {
 }
 
 function setupMessageListeners() {
-  // Listen for messages from content script
+  // Listen for messages from content script via background
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.action === 'ACTION_RECORDED') {
+    console.log('Popup received message:', message);
+    
+    if (message.action === 'ACTION_RECORDED' && message.data) {
       recordedActions.push(message.data);
       updateActionCount();
+      console.log('Action recorded:', recordedActions.length);
     } else if (message.action === 'AUTOMATION_COMPLETED') {
       handleAutomationCompleted(message);
     }
+    
+    sendResponse({ received: true });
+    return true;
   });
 }
 
