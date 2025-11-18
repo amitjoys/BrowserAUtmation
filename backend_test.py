@@ -276,7 +276,7 @@ class SmartWebHelperTester:
                     "browser": "Chrome"
                 }
                 
-                self.session.post(f"{self.base_url}/api/analytics", json=test_event2)
+                self.session.post(f"{self.base_url}/api/analytics/", json=test_event2)
                 
             else:
                 self.log_test("Log Analytics Event", False, 
