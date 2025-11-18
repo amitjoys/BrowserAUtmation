@@ -35,6 +35,36 @@ chrome.runtime.onInstalled.addListener((details) => {
       });
     }
   });
+  
+  // Setup context menus
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: 'smart-web-helper',
+      title: 'Smart Web Helper',
+      contexts: ['all']
+    });
+
+    chrome.contextMenus.create({
+      id: 'start-recording',
+      parentId: 'smart-web-helper',
+      title: 'Start Recording',
+      contexts: ['all']
+    });
+
+    chrome.contextMenus.create({
+      id: 'extract-data',
+      parentId: 'smart-web-helper',
+      title: 'Extract Page Data',
+      contexts: ['all']
+    });
+
+    chrome.contextMenus.create({
+      id: 'open-dashboard',
+      parentId: 'smart-web-helper',
+      title: 'Open Dashboard',
+      contexts: ['all']
+    });
+  });
 });
 
 // Handle messages from content scripts and popup
