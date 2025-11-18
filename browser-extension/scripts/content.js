@@ -343,7 +343,13 @@ function recordClick(event) {
   };
   
   recordedActions.push(action);
-  chrome.runtime.sendMessage({ action: 'ACTION_RECORDED', data: action });
+  
+  // Send to background script
+  chrome.runtime.sendMessage({ action: 'ACTION_RECORDED', data: action }).catch(err => {
+    console.log('Failed to send action to background:', err);
+  });
+  
+  console.log('Click recorded:', action);
 }
 
 function recordInput(event) {
