@@ -251,37 +251,37 @@ async function importAutomation(jsonData) {
   }
 }
 
-// Context menu setup
-try {
-  chrome.contextMenus.create({
-    id: 'smart-web-helper',
-    title: 'Smart Web Helper',
-    contexts: ['all']
-  });
+// Context menu setup - must be in onInstalled for Manifest V3
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: 'smart-web-helper',
+      title: 'Smart Web Helper',
+      contexts: ['all']
+    });
 
-  chrome.contextMenus.create({
-    id: 'start-recording',
-    parentId: 'smart-web-helper',
-    title: 'Start Recording',
-    contexts: ['all']
-  });
+    chrome.contextMenus.create({
+      id: 'start-recording',
+      parentId: 'smart-web-helper',
+      title: 'Start Recording',
+      contexts: ['all']
+    });
 
-  chrome.contextMenus.create({
-    id: 'extract-data',
-    parentId: 'smart-web-helper',
-    title: 'Extract Page Data',
-    contexts: ['all']
-  });
+    chrome.contextMenus.create({
+      id: 'extract-data',
+      parentId: 'smart-web-helper',
+      title: 'Extract Page Data',
+      contexts: ['all']
+    });
 
-  chrome.contextMenus.create({
-    id: 'open-dashboard',
-    parentId: 'smart-web-helper',
-    title: 'Open Dashboard',
-    contexts: ['all']
+    chrome.contextMenus.create({
+      id: 'open-dashboard',
+      parentId: 'smart-web-helper',
+      title: 'Open Dashboard',
+      contexts: ['all']
+    });
   });
-} catch (e) {
-  console.log('Context menu already exists');
-}
+});
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   switch (info.menuItemId) {
