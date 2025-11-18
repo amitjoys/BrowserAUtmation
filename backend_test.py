@@ -94,6 +94,7 @@ class SmartWebHelperTester:
                     headers={"Content-Type": "application/json"}
                 )
                 
+                if response.status_code == 200:
                     data = response.json()
                     self.auth_token = data.get("access_token")
                     self.user_data = data.get("user")
