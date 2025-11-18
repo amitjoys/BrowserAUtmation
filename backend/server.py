@@ -20,6 +20,7 @@ from recordings import recording_router
 from ai_orchestrator import orchestrator_router
 from admin import admin_router
 from api_tokens import token_router
+from analytics import analytics_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
