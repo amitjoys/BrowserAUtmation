@@ -12,9 +12,9 @@
     <div class="header">
       <div class="logo">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#4F46E5"/>
-          <path d="M2 17L12 22L22 17" stroke="#4F46E5" stroke-width="2"/>
-          <path d="M2 12L12 17L22 12" stroke="#4F46E5" stroke-width="2"/>
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white"/>
+          <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2"/>
+          <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2"/>
         </svg>
         <h1>Smart Web Helper</h1>
       </div>
@@ -50,8 +50,24 @@
         <div id="user-email" class="user-email"></div>
       </div>
 
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-success">0</div>
+          <div class="stat-label">Success</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-failed">0</div>
+          <div class="stat-label">Failed</div>
+        </div>
+      </div>
+
       <!-- Recording Controls -->
-      <div class="section-title">Recording</div>
+      <div class="section-title">Recording <span class="badge">Enhanced</span></div>
       <div class="controls">
         <button id="start-recording-btn" class="btn btn-primary">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -72,10 +88,27 @@
         <div>Actions recorded: <strong id="action-count">0</strong></div>
       </div>
 
+      <!-- Export/Import Controls -->
+      <div class="btn-group" style="margin-bottom: 16px;">
+        <button id="export-recording-btn" class="btn btn-secondary btn-small hidden" style="flex: 1;">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 1v10m0-10L4 5m4-4l4 4M2 13h12"/>
+          </svg>
+          Export
+        </button>
+        <button id="import-automation-btn" class="btn btn-secondary btn-small" style="flex: 1;">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 15V5m0 10l4-4m-4 4L4 11M2 3h12"/>
+          </svg>
+          Import
+        </button>
+        <input type="file" id="import-file-input" accept=".json" style="display: none;">
+      </div>
+
       <!-- AI Orchestrator -->
-      <div class="section-title">AI Orchestrator</div>
+      <div class="section-title">AI Orchestrator <span class="badge-success badge">AI-Powered</span></div>
       <textarea id="ai-instruction" class="textarea" placeholder="Describe what you want to automate...\n\nExample: Search for 'Software Engineer' on LinkedIn and send connection requests to the first 5 profiles" rows="4"></textarea>
-      <button id="ai-generate-btn" class="btn btn-gradient">
+      <button id="ai-generate-btn" class="btn btn-gradient" style="margin-top: 8px;">
         <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
           <path d="M8 1l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"/>
         </svg>
@@ -83,6 +116,7 @@
       </button>
 
       <!-- Quick Actions -->
+      <div class="divider"></div>
       <div class="section-title">Quick Access</div>
       <div class="quick-actions">
         <a href="#" id="open-dashboard-btn" class="quick-btn">
@@ -99,11 +133,30 @@
         </a>
       </div>
 
+      <!-- Keyboard Shortcuts Info -->
+      <div class="shortcuts-info">
+        <strong>⌨️ Keyboard Shortcuts</strong>
+        <div class="shortcuts-list">
+          <div class="shortcut-item">
+            <span>Start Recording</span>
+            <span class="shortcut-key">Ctrl+Shift+R</span>
+          </div>
+          <div class="shortcut-item">
+            <span>Stop Recording</span>
+            <span class="shortcut-key">Ctrl+Shift+S</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Logout -->
+      <div class="divider"></div>
       <button id="logout-btn" class="btn btn-outline">Logout</button>
     </div>
   </div>
 
-  <script src="popup.js"></script>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="popup-enhanced.js"></script>
 </body>
 </html>
