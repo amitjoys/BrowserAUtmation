@@ -85,6 +85,9 @@ async def startup_db():
     await db.recordings.create_index("user_id")
     await db.api_tokens.create_index("user_id")
     await db.api_tokens.create_index("token", unique=True)
+    await db.analytics.create_index("user_id")
+    await db.analytics.create_index("timestamp")
+    await db.analytics.create_index("event")
     logger.info("Database indexes created successfully")
 
 @app.on_event("shutdown")
