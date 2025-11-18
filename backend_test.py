@@ -131,8 +131,8 @@ class SmartWebHelperTester:
             return
             
         try:
-            # Test list automations
-            response = self.session.get(f"{self.base_url}/api/automations")
+            # Test list automations (with trailing slash to avoid redirect)
+            response = self.session.get(f"{self.base_url}/api/automations/")
             if response.status_code == 200:
                 automations = response.json()
                 self.log_test("List Automations", True, f"Found {len(automations)} automations")
