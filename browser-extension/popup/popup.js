@@ -176,17 +176,34 @@ async function startRecording() {
   isRecording = true;
   recordedActions = [];
   
-  document.getElementById('start-recording-btn').classList.add('hidden');
-  document.getElementById('stop-recording-btn').classList.remove('hidden');
-  document.getElementById('action-counter').classList.remove('hidden');
-  document.getElementById('export-recording-btn').classList.add('hidden');
-  document.getElementById('status-dot').classList.add('recording');
-  document.getElementById('status-text').textContent = 'Recording...';
+  const startBtn = document.getElementById('start-recording-btn');
+  const stopBtn = document.getElementById('stop-recording-btn');
+  const counterEl = document.getElementById('action-counter');
+  const exportBtn = document.getElementById('export-recording-btn');
+  const statusDot = document.getElementById('status-dot');
+  const statusText = document.getElementById('status-text');
+  
+  if (startBtn) startBtn.classList.add('hidden');
+  if (stopBtn) stopBtn.classList.remove('hidden');
+  if (counterEl) counterEl.classList.remove('hidden');
+  if (exportBtn) exportBtn.classList.add('hidden');
+  if (statusDot) statusDot.classList.add('recording');
+  if (statusText) statusText.textContent = 'Recording...';
+  
   updateActionCount();
   
   // Send message to content script
-  chrome.tabs.sendMessage(tab.id, { action: 'START_RECORDING' });
-  showToast('Recording started!', 'success');
+  try {
+    await chrome.tabs.sendMessage(tab.id, { action: 'START_RECORDING' });
+    showToast('Recording started! Interact with the page.', 'success');
+  } catch (error) {
+    console.error('Failed to start recording:', error);
+    showToast('Failed to start recording. Try refreshing the page.', 'error');
+    // Reset UI on error
+    if (startBtn) startBtn.classList.remove('hidden');
+    if (stopBtn) stopBtn.classList.add('hidden');
+    isRecording = false;
+  }
 }
 
 async function stopRecording() {
