@@ -185,8 +185,8 @@ class SmartWebHelperTester:
             return
             
         try:
-            # Test list recordings
-            response = self.session.get(f"{self.base_url}/api/recordings")
+            # Test list recordings (with trailing slash to avoid redirect)
+            response = self.session.get(f"{self.base_url}/api/recordings/")
             if response.status_code == 200:
                 recordings = response.json()
                 self.log_test("List Recordings", True, f"Found {len(recordings)} recordings")
