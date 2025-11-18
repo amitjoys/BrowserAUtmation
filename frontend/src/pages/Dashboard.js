@@ -136,13 +136,40 @@ export default function Dashboard({ user, setUser }) {
           </Button>
 
           <Button
+            data-testid="quick-action-extension"
+            onClick={() => navigate('/extension')}
+            className="h-24 bg-gradient-to-br from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 flex flex-col items-center justify-center space-y-2"
+          >
+            <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+              <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd"/>
+            </svg>
+            <span>Extension</span>
+          </Button>
+        </div>
+
+        {/* Additional Quick Action Row */}
+        <div className="grid md:grid-cols-2 gap-4 mb-8">
+          <Button
             data-testid="quick-action-tokens"
             onClick={() => navigate('/tokens')}
-            className="h-24 bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 flex flex-col items-center justify-center space-y-2"
+            className="h-20 bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 flex items-center justify-center space-x-3"
           >
-            <Key className="h-6 w-6" />
+            <Key className="h-5 w-5" />
             <span>API Tokens</span>
           </Button>
+
+          <a
+            href="/downloads/browser-extension.zip"
+            download
+            className="h-20 bg-gradient-to-br from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 flex items-center justify-center space-x-3 rounded-lg text-white font-medium transition-all duration-300"
+            data-testid="download-extension-shortcut"
+          >
+            <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd"/>
+            </svg>
+            <span>Download Extension</span>
+          </a>
         </div>
 
         {/* Recent Activity */}
