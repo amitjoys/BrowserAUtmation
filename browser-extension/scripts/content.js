@@ -376,7 +376,10 @@ function recordInput(event) {
     };
     
     recordedActions.push(action);
-    chrome.runtime.sendMessage({ action: 'ACTION_RECORDED', data: action });
+    chrome.runtime.sendMessage({ action: 'ACTION_RECORDED', data: action }).catch(err => {
+      console.log('Failed to send action to background:', err);
+    });
+    console.log('Input recorded:', action);
   }, 500);
 }
 
