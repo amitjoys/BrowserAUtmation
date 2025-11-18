@@ -56,19 +56,45 @@ class SmartWebHelperTester:
     def test_authentication(self):
         """Test authentication endpoints"""
         try:
-            # Test login with admin credentials
-            login_data = {
-                "email": "admin@smartwebhelper.com",
-                "password": "admin123"
+            # First try to register a test user
+            register_data = {
+                "email": "testuser@smartwebhelper.com",
+                "password": "testpassword123",
+                "full_name": "Test User"
             }
             
-            response = self.session.post(
-                f"{self.base_url}/api/auth/login",
-                json=login_data,
+            register_response = self.session.post(
+                f"{self.base_url}/api/auth/register",
+                json=register_data,
                 headers={"Content-Type": "application/json"}
             )
             
-            if response.status_code == 200:
+            if register_response.status_code == 200:
+                reg_data = register_response.json()
+                self.auth_token = reg_data.get("access_token")
+                self.user_data = reg_data.get("user")
+                
+                # Set authorization header for future requests
+                self.session.headers.update({
+                    "Authorization": f"Bearer {self.auth_token}"
+                })
+                
+                self.log_test("User Registration", True, 
+                            f"User: {self.user_data.get('email')} | ID: {self.user_data.get('user_id')}")
+            else:
+                # If registration fails (user might exist), try login
+                login_data = {
+                    "email": "testuser@smartwebhelper.com",
+                    "password": "testpassword123"
+                }
+                
+                response = self.session.post(
+                    f"{self.base_url}/api/auth/login",
+                    json=login_data,
+                    headers={"Content-Type": "application/json"}
+                )
+                
+                if response.status_code == 200:
                 data = response.json()
                 self.auth_token = data.get("access_token")
                 self.user_data = data.get("user")
