@@ -211,32 +211,44 @@ async function stopRecording() {
   
   isRecording = false;
   
-  document.getElementById('start-recording-btn').classList.remove('hidden');
-  document.getElementById('stop-recording-btn').classList.add('hidden');
-  document.getElementById('status-dot').classList.remove('recording');
-  document.getElementById('status-text').textContent = 'Ready';
+  const startBtn = document.getElementById('start-recording-btn');
+  const stopBtn = document.getElementById('stop-recording-btn');
+  const statusDot = document.getElementById('status-dot');
+  const statusText = document.getElementById('status-text');
+  const exportBtn = document.getElementById('export-recording-btn');
   
-  if (recordedActions.length > 0) {
-    document.getElementById('export-recording-btn').classList.remove('hidden');
+  if (startBtn) startBtn.classList.remove('hidden');
+  if (stopBtn) stopBtn.classList.add('hidden');
+  if (statusDot) statusDot.classList.remove('recording');
+  if (statusText) statusText.textContent = 'Ready';
+  
+  if (recordedActions.length > 0 && exportBtn) {
+    exportBtn.classList.remove('hidden');
   }
   
   // Send message to content script
   if (tab) {
-    chrome.tabs.sendMessage(tab.id, { action: 'STOP_RECORDING' });
+    try {
+      await chrome.tabs.sendMessage(tab.id, { action: 'STOP_RECORDING' });
+    } catch (error) {
+      console.log('Content script not responding:', error);
+    }
   }
   
   if (recordedActions.length === 0) {
-    showToast('No actions recorded', 'warning');
+    showToast('No actions recorded. Try clicking or typing on the page.', 'warning');
     return;
   }
   
-  // Ask to save
-  const save = confirm(`Recorded ${recordedActions.length} actions. Save this recording?`);
-  if (save) {
-    await saveRecording(tab);
-  }
-  
   showToast(`Recording stopped. ${recordedActions.length} actions captured.`, 'success');
+  
+  // Ask to save after a short delay
+  setTimeout(async () => {
+    const save = confirm(`Recorded ${recordedActions.length} actions. Save this recording?`);
+    if (save) {
+      await saveRecording(tab);
+    }
+  }, 300);
 }
 
 function updateActionCount() {
