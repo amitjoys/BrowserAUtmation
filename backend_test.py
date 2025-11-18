@@ -153,7 +153,7 @@ class SmartWebHelperTester:
                 }
                 
                 create_response = self.session.post(
-                    f"{self.base_url}/api/automations",
+                    f"{self.base_url}/api/automations/",
                     json=test_automation
                 )
                 
