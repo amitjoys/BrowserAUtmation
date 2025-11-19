@@ -36,6 +36,10 @@ db = client[os.environ['DB_NAME']]
 import sys
 sys.modules[__name__].db = db
 
+# Database dependency
+def get_database():
+    return db
+
 # Create the main app without a prefix
 app = FastAPI(title="Smart Web Automation API", version="1.0.0")
 
