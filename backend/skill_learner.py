@@ -466,9 +466,29 @@ def generate_fallback_selectors(element: Dict[str, Any]) -> List[str]:
     return fallbacks
 
 def get_selector_priority(step: Dict[str, Any], responses: List[Dict[str, Any]]) -> str:
-    \"\"\"Determine selector priority from user responses\"\"\"\n    # Find relevant response\n    for response in responses:\n        if response.get(\"context\", {}).get(\"step_number\") == step.get(\"step_number\"):\n            if \"selector\" in response.get(\"answer\", \"\").lower():\n                return response[\"answer\"]\n    \n    return \"auto\"  # Default to automatic selection
+    """Determine selector priority from user responses"""
+    # Find relevant response
+    for response in responses:
+        if response.get("context", {}).get("step_number") == step.get("step_number"):
+            if "selector" in response.get("answer", "").lower():
+                return response["answer"]
+    
+    return "auto"  # Default to automatic selection
 
 def get_error_handling_strategy(step: Dict[str, Any], responses: List[Dict[str, Any]]) -> str:
-    \"\"\"Determine error handling strategy from user responses\"\"\"\n    for response in responses:\n        if (response.get(\"context\", {}).get(\"step_number\") == step.get(\"step_number\") \n            and \"error\" in str(response.get(\"question_id\", \"\")).lower()):\n            return response.get(\"answer\", \"retry\")\n    \n    return \"retry\"  # Default strategy
+    """Determine error handling strategy from user responses"""
+    for response in responses:
+        if (response.get("context", {}).get("step_number") == step.get("step_number") 
+            and "error" in str(response.get("question_id", "")).lower()):
+            return response.get("answer", "retry")
+    
+    return "retry"  # Default strategy
 
-def extract_dom_structure(page_context: Dict[str, Any]) -> Dict[str, Any]:\n    \"\"\"Extract relevant DOM structure from page context\"\"\"\n    return {\n        \"forms\": page_context.get(\"forms\", []),\n        \"buttons\": page_context.get(\"buttons\", []),\n        \"inputs\": page_context.get(\"inputs\", []),\n        \"links\": page_context.get(\"links\", [])\n    }
+def extract_dom_structure(page_context: Dict[str, Any]) -> Dict[str, Any]:
+    """Extract relevant DOM structure from page context"""
+    return {
+        "forms": page_context.get("forms", []),
+        "buttons": page_context.get("buttons", []),
+        "inputs": page_context.get("inputs", []),
+        "links": page_context.get("links", [])
+    }
