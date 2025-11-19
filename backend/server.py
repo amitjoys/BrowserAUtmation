@@ -58,6 +58,8 @@ api_router.include_router(orchestrator_router, prefix="/orchestrator", tags=["AI
 api_router.include_router(admin_router, prefix="/admin", tags=["Admin"])
 api_router.include_router(token_router, prefix="/tokens", tags=["API Tokens"])
 api_router.include_router(analytics_router, prefix="/analytics", tags=["Analytics"])
+api_router.include_router(skills_router, tags=["Skills"])
+api_router.include_router(skill_learner_router, tags=["Skill Learner"])
 
 # Include the router in the main app
 app.include_router(api_router)
