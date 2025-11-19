@@ -21,6 +21,8 @@ from ai_orchestrator import orchestrator_router
 from admin import admin_router
 from api_tokens import token_router
 from analytics import analytics_router
+from skills import router as skills_router
+from skill_learner import router as skill_learner_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
