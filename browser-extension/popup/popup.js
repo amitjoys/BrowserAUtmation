@@ -113,6 +113,13 @@ function setupMessageListeners() {
       recordedActions.push(message.data);
       updateActionCount();
       console.log('Action recorded:', recordedActions.length);
+    } else if (message.action === 'RECORDING_STOPPED') {
+      // Update recorded actions from content script
+      if (message.recordedActions && Array.isArray(message.recordedActions)) {
+        recordedActions = message.recordedActions;
+        updateActionCount();
+        console.log('Recording stopped with actions:', recordedActions.length);
+      }
     } else if (message.action === 'AUTOMATION_COMPLETED') {
       handleAutomationCompleted(message);
     }
