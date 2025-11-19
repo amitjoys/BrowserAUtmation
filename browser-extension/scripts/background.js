@@ -36,34 +36,76 @@ chrome.runtime.onInstalled.addListener((details) => {
     }
   });
   
-  // Setup context menus
-  chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({
-      id: 'smart-web-helper',
-      title: 'Smart Web Helper',
-      contexts: ['all']
-    });
+  // Setup context menus with error handling
+  try {
+    chrome.contextMenus.removeAll(() => {
+      try {
+        chrome.contextMenus.create({
+          id: 'smart-web-helper',
+          title: 'Smart Web Helper',
+          contexts: ['all']
+        });
 
-    chrome.contextMenus.create({
-      id: 'start-recording',
-      parentId: 'smart-web-helper',
-      title: 'Start Recording',
-      contexts: ['all']
-    });
+        chrome.contextMenus.create({
+          id: 'start-recording',
+          parentId: 'smart-web-helper',
+          title: 'Start Recording',
+          contexts: ['all']
+        });
 
-    chrome.contextMenus.create({
-      id: 'extract-data',
-      parentId: 'smart-web-helper',
-      title: 'Extract Page Data',
-      contexts: ['all']
-    });
+        chrome.contextMenus.create({
+          id: 'extract-data',
+          parentId: 'smart-web-helper',
+          title: 'Extract Page Data',
+          contexts: ['all']
+        });
 
-    chrome.contextMenus.create({
-      id: 'open-dashboard',
-      parentId: 'smart-web-helper',
-      title: 'Open Dashboard',
-      contexts: ['all']
+        chrome.contextMenus.create({
+          id: 'open-dashboard',
+          parentId: 'smart-web-helper',
+          title: 'Open Dashboard',
+          contexts: ['all']
+        });
+        
+        console.log('Context menus created successfully');
+      } catch (error) {
+        console.error('Error creating context menus:', error);
+      }
     });
+  } catch (error) {
+    console.error('Error setting up context menus:', error);
+  }
+});
+
+// Handle context menu clicks
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  console.log('Context menu clicked:', info.menuItemId);
+  
+  switch (info.menuItemId) {
+    case 'start-recording':
+      chrome.tabs.sendMessage(tab.id, { action: 'START_RECORDING' });
+      break;
+    case 'extract-data':
+      chrome.tabs.sendMessage(tab.id, { action: 'EXTRACT_DATA' });
+      break;
+    case 'open-dashboard':
+      chrome.tabs.create({ url: API_BASE_URL.replace('/api', '/dashboard') });
+      break;
+  }
+});
+
+// Handle keyboard commands
+chrome.commands.onCommand.addListener((command) => {
+  console.log('Command received:', command);
+  
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    if (tabs[0]) {
+      if (command === 'start-recording') {
+        chrome.tabs.sendMessage(tabs[0].id, { action: 'START_RECORDING' });
+      } else if (command === 'stop-recording') {
+        chrome.tabs.sendMessage(tabs[0].id, { action: 'STOP_RECORDING' });
+      }
+    }
   });
 });
 
@@ -81,6 +123,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     case 'ACTION_RECORDED':
       // Forward to popup if open
       forwardToPopup(message);
+      sendResponse({ success: true });
+      break;
+    
+    case 'RECORDING_STOPPED':
+      // Forward to popup
+      forwardToPopup(message);
+      sendResponse({ success: true });
       break;
     
     case 'AUTOMATION_COMPLETED':
@@ -207,13 +256,17 @@ function handleDataExtracted(message) {
 function showNotification(title, message, type = 'info') {
   chrome.storage.local.get(['settings'], (result) => {
     if (result.settings?.enableNotifications !== false) {
-      chrome.notifications.create({
-        type: 'basic',
-        iconUrl: '../icons/icon128.png',
-        title: title,
-        message: message,
-        priority: type === 'error' ? 2 : 1
-      });
+      try {
+        chrome.notifications.create({
+          type: 'basic',
+          iconUrl: '../icons/icon128.png',
+          title: title,
+          message: message,
+          priority: type === 'error' ? 2 : 1
+        });
+      } catch (error) {
+        console.error('Notification error:', error);
+      }
     }
   });
 }
@@ -222,6 +275,7 @@ function forwardToPopup(message) {
   // Try to send to popup if it's open
   chrome.runtime.sendMessage(message).catch(() => {
     // Popup not open, ignore
+    console.log('Popup not open, message not forwarded');
   });
 }
 
@@ -229,7 +283,7 @@ async function sendAnalytics(event, data) {
   chrome.storage.local.get(['settings', 'token'], async (result) => {
     if (result.settings?.enableAnalytics !== false && result.token) {
       try {
-        await fetch(`${API_BASE_URL}/analytics`, {
+        await fetch(`${API_BASE_URL}/analytics/`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -250,93 +304,18 @@ async function sendAnalytics(event, data) {
   });
 }
 
-// Export automation to JSON
 async function exportAutomation(automation) {
-  const exportData = {
-    name: automation.name,
-    description: automation.description,
-    steps: automation.steps,
-    startUrl: automation.startUrl,
-    version: '1.0',
-    exportedAt: new Date().toISOString(),
-    exportedBy: 'Smart Web Helper'
-  };
-  
-  return JSON.stringify(exportData, null, 2);
+  const data = JSON.stringify(automation, null, 2);
+  return data;
 }
 
-// Import automation from JSON
-async function importAutomation(jsonData) {
+async function importAutomation(data) {
   try {
-    const automation = JSON.parse(jsonData);
-    
-    // Validate automation structure
-    if (!automation.name || !automation.steps || !Array.isArray(automation.steps)) {
-      throw new Error('Invalid automation format');
-    }
-    
+    const automation = JSON.parse(data);
     return automation;
-  } catch (e) {
-    throw new Error('Failed to parse automation: ' + e.message);
+  } catch (error) {
+    throw new Error('Invalid automation format');
   }
 }
 
-// Context menus are now setup in the main onInstalled listener above
-
-chrome.contextMenus.onClicked.addListener((info, tab) => {
-  switch (info.menuItemId) {
-    case 'start-recording':
-      chrome.tabs.sendMessage(tab.id, { action: 'START_RECORDING' });
-      break;
-    
-    case 'extract-data':
-      chrome.tabs.sendMessage(tab.id, { action: 'GET_PAGE_INFO' }, (response) => {
-        if (response && response.success) {
-          console.log('Page info:', response.info);
-          showNotification('Data Extracted', `Found ${response.info.interactiveElements.length} interactive elements`);
-        }
-      });
-      break;
-    
-    case 'open-dashboard':
-      chrome.tabs.create({ 
-        url: 'https://browser-skill-bot.preview.emergentagent.com/dashboard' 
-      });
-      break;
-  }
-});
-
-// Keyboard shortcuts
-chrome.commands.onCommand.addListener((command) => {
-  switch (command) {
-    case 'start-recording':
-      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        if (tabs[0]) {
-          chrome.tabs.sendMessage(tabs[0].id, { action: 'START_RECORDING' });
-        }
-      });
-      break;
-    
-    case 'stop-recording':
-      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        if (tabs[0]) {
-          chrome.tabs.sendMessage(tabs[0].id, { action: 'STOP_RECORDING' });
-        }
-      });
-      break;
-  }
-});
-
-// Periodic cleanup of old data
-setInterval(() => {
-  chrome.storage.local.get(['extractedData'], (result) => {
-    if (result.extractedData && result.extractedData.length > 0) {
-      // Remove data older than 7 days
-      const weekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
-      const filtered = result.extractedData.filter(item => item.timestamp > weekAgo);
-      chrome.storage.local.set({ extractedData: filtered });
-    }
-  });
-}, 24 * 60 * 60 * 1000); // Run daily
-
-console.log('🚀 Smart Web Helper background service worker loaded (Enhanced)');
+console.log('Smart Web Helper background service worker loaded');
