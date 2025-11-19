@@ -443,7 +443,27 @@ def generate_best_selector(element: Dict[str, Any]) -> str:
         classes = element["class"].split()[:2]  # Use first 2 classes
         return f"{element.get('tagName', 'div').lower()}.{'.'.join(classes)}"
     # Fallback to XPath or CSS path
-    return element.get("xpath", element.get("cssPath", ""))\n\ndef generate_fallback_selectors(element: Dict[str, Any]) -> List[str]:\n    \"\"\"Generate fallback selectors for an element\"\"\"\n    fallbacks = []\n    \n    if element.get(\"id\"):\n        fallbacks.append(f\"#{element['id']}\")\n    if element.get(\"data-testid\"):\n        fallbacks.append(f\"[data-testid='{element['data-testid']}']\")\n    if element.get(\"aria-label\"):\n        fallbacks.append(f\"[aria-label='{element['aria-label']}']\")\n    if element.get(\"name\"):\n        fallbacks.append(f\"[name='{element['name']}']\")\n    if element.get(\"text\"):\n        text = element[\"text\"][:30]  # Truncate long text\n        fallbacks.append(f\":contains('{text}')\")\n    if element.get(\"xpath\"):\n        fallbacks.append(element[\"xpath\"])\n    \n    return fallbacks
+    return element.get("xpath", element.get("cssPath", ""))
+
+def generate_fallback_selectors(element: Dict[str, Any]) -> List[str]:
+    """Generate fallback selectors for an element"""
+    fallbacks = []
+    
+    if element.get("id"):
+        fallbacks.append(f"#{element['id']}")
+    if element.get("data-testid"):
+        fallbacks.append(f"[data-testid='{element['data-testid']}']")
+    if element.get("aria-label"):
+        fallbacks.append(f"[aria-label='{element['aria-label']}']")
+    if element.get("name"):
+        fallbacks.append(f"[name='{element['name']}']")
+    if element.get("text"):
+        text = element["text"][:30]  # Truncate long text
+        fallbacks.append(f":contains('{text}')")
+    if element.get("xpath"):
+        fallbacks.append(element["xpath"])
+    
+    return fallbacks
 
 def get_selector_priority(step: Dict[str, Any], responses: List[Dict[str, Any]]) -> str:
     \"\"\"Determine selector priority from user responses\"\"\"\n    # Find relevant response\n    for response in responses:\n        if response.get(\"context\", {}).get(\"step_number\") == step.get(\"step_number\"):\n            if \"selector\" in response.get(\"answer\", \"\").lower():\n                return response[\"answer\"]\n    \n    return \"auto\"  # Default to automatic selection
