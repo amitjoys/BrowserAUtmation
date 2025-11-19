@@ -27,18 +27,12 @@ from skill_learner import router as skill_learner_router
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# Import database from database module
+from database import db, get_database
 
 # Export db for other modules
 import sys
 sys.modules[__name__].db = db
-
-# Database dependency
-def get_database():
-    return db
 
 # Create the main app without a prefix
 app = FastAPI(title="Smart Web Automation API", version="1.0.0")
