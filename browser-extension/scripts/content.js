@@ -314,6 +314,15 @@ function stopRecording() {
   hideRecordingIndicator();
   
   console.log('⏹️ Recording stopped. Actions:', recordedActions.length);
+  
+  // Send recorded actions to background/popup
+  chrome.runtime.sendMessage({ 
+    action: 'RECORDING_STOPPED', 
+    recordedActions: recordedActions,
+    actionCount: recordedActions.length
+  }).catch(err => {
+    console.log('Failed to send recording data:', err);
+  });
 }
 
 function recordClick(event) {
