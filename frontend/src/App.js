@@ -74,6 +74,8 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={user ? <Navigate to="/dashboard" /> : <LandingPage setUser={setUser} />} />
+          <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <LandingPage setUser={setUser} defaultTab="register" />} />
+          <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <LandingPage setUser={setUser} defaultTab="login" />} />
           <Route
             path="/dashboard"
             element={
