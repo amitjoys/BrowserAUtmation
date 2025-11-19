@@ -6,7 +6,7 @@ import uuid
 import json
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from auth import get_current_admin
-from server import get_database
+from database import get_database
 
 router = APIRouter(prefix="/api/skill-learner", tags=["skill-learner"])
 
