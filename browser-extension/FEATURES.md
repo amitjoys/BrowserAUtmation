@@ -214,9 +214,9 @@ Track website changes, check status
 
 For issues, questions, or feature requests:
 - 📧 Email: support@smartwebhelper.com
-- 🌐 Web: https://syncai-browser.preview.emergentagent.com
+- 🌐 Web: https://browser-skill-bot.preview.emergentagent.com
 - 📖 Documentation: /app/browser-extension/README.md
-- 🔧 API Docs: https://syncai-browser.preview.emergentagent.com/api/docs
+- 🔧 API Docs: https://browser-skill-bot.preview.emergentagent.com/api/docs
 
 ## 📄 License
 

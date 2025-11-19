@@ -341,7 +341,7 @@ metadata:
   run_ui: false
   last_tested: "2024-11-18T13:30:00Z"
   test_environment: "production"
-  api_base_url: "https://syncai-browser.preview.emergentagent.com"
+  api_base_url: "https://browser-skill-bot.preview.emergentagent.com"
 
 test_plan:
   current_focus:
@@ -371,4 +371,4 @@ agent_communication:
   - agent: "testing"
     message: "✅ DATABASE VERIFICATION: Data persistence confirmed across all collections with proper indexing"
   - agent: "testing"
-    message: "🚀 PRODUCTION READY: All backend APIs tested and verified working on production URL https://syncai-browser.preview.emergentagent.com"
+    message: "🚀 PRODUCTION READY: All backend APIs tested and verified working on production URL https://browser-skill-bot.preview.emergentagent.com"

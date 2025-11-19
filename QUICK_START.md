@@ -125,7 +125,7 @@ Or extract the source directly from:
 ## 📊 Dashboard Access
 
 ### Web Dashboard:
-Visit: `https://syncai-browser.preview.emergentagent.com`
+Visit: `https://browser-skill-bot.preview.emergentagent.com`
 
 **Features Available:**
 - View all recordings
@@ -160,7 +160,7 @@ Visit: `https://syncai-browser.preview.emergentagent.com`
 ## 📱 API Access
 
 ### Backend API:
-Base URL: `https://syncai-browser.preview.emergentagent.com/api`
+Base URL: `https://browser-skill-bot.preview.emergentagent.com/api`
 
 **Key Endpoints:**
 - `/api/auth/login` - User authentication
@@ -172,7 +172,7 @@ Base URL: `https://syncai-browser.preview.emergentagent.com/api`
 
 ### Test API:
 ```bash
-curl https://syncai-browser.preview.emergentagent.com/api/health
+curl https://browser-skill-bot.preview.emergentagent.com/api/health
 ```
 
 ---
@@ -252,4 +252,4 @@ The extension is production-ready with:
 
 **Support**: For issues, see TROUBLESHOOTING.md or contact support@smartwebhelper.com
 **Updates**: Check /app/browser-extension for latest version
-**Docs**: Full API docs at https://syncai-browser.preview.emergentagent.com/api/docs
+**Docs**: Full API docs at https://browser-skill-bot.preview.emergentagent.com/api/docs

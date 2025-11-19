@@ -413,7 +413,7 @@ class SmartWebHelperTester:
 def main():
     """Main test execution"""
     # Use the production URL from the review request
-    base_url = "https://syncai-browser.preview.emergentagent.com"
+    base_url = "https://browser-skill-bot.preview.emergentagent.com"
     
     tester = SmartWebHelperTester(base_url)
     success = tester.run_all_tests()

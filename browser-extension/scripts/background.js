@@ -1,7 +1,7 @@
 // Enhanced Background Service Worker for Smart Web Helper
 // Production-ready with analytics, error handling, and advanced features
 
-const API_BASE_URL = 'https://syncai-browser.preview.emergentagent.com/api';
+const API_BASE_URL = 'https://browser-skill-bot.preview.emergentagent.com/api';
 
 let executionStats = {
   totalExecutions: 0,
@@ -17,7 +17,7 @@ chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
     // First time installation
     chrome.tabs.create({ 
-      url: 'https://syncai-browser.preview.emergentagent.com/extension' 
+      url: 'https://browser-skill-bot.preview.emergentagent.com/extension' 
     });
   }
   
@@ -300,7 +300,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     
     case 'open-dashboard':
       chrome.tabs.create({ 
-        url: 'https://syncai-browser.preview.emergentagent.com/dashboard' 
+        url: 'https://browser-skill-bot.preview.emergentagent.com/dashboard' 
       });
       break;
   }

@@ -1,7 +1,7 @@
 // Enhanced Popup Script for Smart Web Helper
 // Production-ready with export/import, stats, and advanced features
 
-const API_BASE_URL = 'https://syncai-browser.preview.emergentagent.com/api';
+const API_BASE_URL = 'https://browser-skill-bot.preview.emergentagent.com/api';
 
 let isRecording = false;
 let recordedActions = [];

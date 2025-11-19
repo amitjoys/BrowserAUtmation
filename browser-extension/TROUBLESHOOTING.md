@@ -44,7 +44,7 @@
 4. Confirm removal
 
 ### Step 2: Download Latest Version
-1. Visit: https://syncai-browser.preview.emergentagent.com/extension
+1. Visit: https://browser-skill-bot.preview.emergentagent.com/extension
 2. Click "Download Extension"
 3. Extract the ZIP file to a permanent location
    - ⚠️ **Important**: Don't use Downloads folder - use a permanent location like `Documents/ChromeExtensions/`
